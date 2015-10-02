@@ -20,7 +20,7 @@ do
   echo $img;
   btmakemetafile http://ldn-fai.net:6969/announce \
     $img --announce_list \
-    'http://ldn-fai.net:6969/announce|udp://tracker.torrent.eu.org:451/announce' \
+    'http://ldn-fai.net:6969/announce|udp://tracker.torrent.eu.org:451' \
     --comment 'La Brique Internet : http://labriqueinter.net/' \
     --httpseeds 'http://repo.labriqueinter.net';
 done
