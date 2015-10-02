@@ -15,7 +15,15 @@ tar cfJ $img.tar.xz $img
 
 * Create the meta file (torrent)
 ```shell
-for img in $(ls ../brique/);do echo $img;btmakemetafile http://ldn-fai.net:6969/announce $img --announce_list 'http://ldn-fai.net:6969/announce|udp://tracker.torrent.eu.org:451/announce' --comment 'La Brique Internet : http://labriqueinter.net/' --httpseeds 'http://repo.labriqueinter.net';done
+for img in $(ls ../brique/)
+do
+  echo $img;
+  btmakemetafile http://ldn-fai.net:6969/announce \
+    $img --announce_list \
+    'http://ldn-fai.net:6969/announce|udp://tracker.torrent.eu.org:451/announce' \
+    --comment 'La Brique Internet : http://labriqueinter.net/' \
+    --httpseeds 'http://repo.labriqueinter.net';
+done
 ```
 
 * Upload the `tar.xz` and `torrent` files on `mirabelle` (for http://repo.labriqueinter.net/)
