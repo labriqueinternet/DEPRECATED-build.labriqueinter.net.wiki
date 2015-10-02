@@ -15,10 +15,8 @@ tar cfJ $img.tar.xz $img
 
 * Create the meta file (torrent)
 ```shell
-img=labriqueinternet_"$(date '+%d-%m-%Y')".
-btmakemetafile http://ldn-fai.net:6969/announce labriqueinternet_"$(date '+%d-%m-%Y')".tar.xz --announce_list 'http://ldn-fai.net:6969/announce|http://torrent.gresille.org/announce' --comment 'La Brique Internet : http://labriqueinter.net/' --httpseeds 'http://repo.labriqueinter.net'
+for img in $(ls ../brique/);do echo $img;btmakemetafile http://ldn-fai.net:6969/announce $img --announce_list 'http://ldn-fai.net:6969/announce|udp://tracker.torrent.eu.org:451/announce' --comment 'La Brique Internet : http://labriqueinter.net/' --httpseeds 'http://repo.labriqueinter.net';done
 ```
 
 * Upload the `tar.xz` and `torrent` files on `mirabelle` (for http://repo.labriqueinter.net/)
-
 * Upload the `torrent` file on `ginkgo` in `/torrent/btfiles/` (for allowed torrent on LDN tracker)
